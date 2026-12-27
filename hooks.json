@@ -1,0 +1,11 @@
+{
+  "token-tracker-sync": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 ./scripts/hook_sync.py",
+        "timeout": 10
+      }
+    ]
+  }
+}

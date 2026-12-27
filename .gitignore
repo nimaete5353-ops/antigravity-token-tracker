@@ -1,0 +1,13 @@
+# Local user data & analytics databases (never commit personal usage history)
+data/
+*.db
+*.db-shm
+*.db-wal
+summary.json
+report.md
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+.DS_Store
+.env

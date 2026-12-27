@@ -1,0 +1,15 @@
+{
+  "name": "token-tracker",
+  "displayName": "Token Tracker",
+  "version": "1.0.0",
+  "author": "Nima",
+  "homepage": "https://github.com/nimaete5353-ops/antigravity-token-tracker",
+  "repository": "https://github.com/nimaete5353-ops/antigravity-token-tracker",
+  "description": "Automatic Antigravity token usage tracker with per-model & per-project analytics, activity heatmap, curved trend charts, subagent metrics, in-app Liquid Glass dashboard, and standalone Web UI.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Show my Antigravity token usage breakdown by model and project",
+    "Open the Token Tracker dashboard",
+    "Launch the Token Tracker standalone Web UI"
+  ]
+}

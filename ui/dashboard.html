@@ -1,0 +1,2230 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity Token Tracker</title>
+  <style>
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", "Vazirmatn", "IRANSansX", Tahoma, system-ui, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+      /* Dark Mode — Pure Frosted Liquid Glass (Zero Gradients) */
+      --bg-base: #0b0d11;
+      --glass-bg: rgba(23, 26, 33, 0.78);
+      --glass-bg-hover: rgba(30, 34, 43, 0.88);
+      --glass-elevated: rgba(28, 32, 41, 0.96);
+      --glass-nested: rgba(15, 17, 22, 0.62);
+      --glass-border: rgba(255, 255, 255, 0.085);
+      --glass-border-strong: rgba(255, 255, 255, 0.16);
+      --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+      --text-primary: rgba(255, 255, 255, 0.94);
+      --text-secondary: rgba(235, 240, 248, 0.64);
+      --text-tertiary: rgba(235, 240, 248, 0.40);
+
+      --accent-blue: #0A84FF;
+      --accent-blue-hover: #2191FF;
+      --accent-green: #30D158;
+      --accent-purple: #BF5AF2;
+      --accent-orange: #FF9F0A;
+      --accent-pink: #FF375F;
+      --accent-cyan: #5AC8FA;
+
+      --pill-bg: rgba(255, 255, 255, 0.06);
+      --pill-hover: rgba(255, 255, 255, 0.11);
+      --pill-active-bg: rgba(255, 255, 255, 0.16);
+      --row-hover: rgba(255, 255, 255, 0.04);
+      --divider: rgba(255, 255, 255, 0.075);
+      --grid-line: rgba(255, 255, 255, 0.065);
+
+      --hm-0: rgba(255, 255, 255, 0.055);
+      --hm-1: rgba(10, 132, 255, 0.28);
+      --hm-2: rgba(10, 132, 255, 0.52);
+      --hm-3: rgba(90, 200, 250, 0.78);
+      --hm-4: #30D158;
+    }
+
+    html[data-theme="light"] {
+      --bg-base: #f3f5f8;
+      --glass-bg: rgba(255, 255, 255, 0.84);
+      --glass-bg-hover: rgba(255, 255, 255, 0.96);
+      --glass-elevated: rgba(255, 255, 255, 0.98);
+      --glass-nested: rgba(243, 245, 248, 0.82);
+      --glass-border: rgba(15, 23, 42, 0.08);
+      --glass-border-strong: rgba(15, 23, 42, 0.15);
+      --glass-shadow: 0 8px 24px rgba(15, 23, 42, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+
+      --text-primary: #111827;
+      --text-secondary: rgba(17, 24, 39, 0.62);
+      --text-tertiary: rgba(17, 24, 39, 0.42);
+
+      --accent-blue: #007AFF;
+      --accent-blue-hover: #0066D6;
+      --accent-green: #24B44B;
+      --accent-purple: #AF52DE;
+      --accent-orange: #D97706;
+      --accent-pink: #E11D48;
+      --accent-cyan: #0284C7;
+
+      --pill-bg: rgba(15, 23, 42, 0.048);
+      --pill-hover: rgba(15, 23, 42, 0.085);
+      --pill-active-bg: #ffffff;
+      --row-hover: rgba(15, 23, 42, 0.03);
+      --divider: rgba(15, 23, 42, 0.07);
+      --grid-line: rgba(15, 23, 42, 0.06);
+
+      --hm-0: rgba(15, 23, 42, 0.055);
+      --hm-1: rgba(0, 122, 255, 0.24);
+      --hm-2: rgba(0, 122, 255, 0.48);
+      --hm-3: rgba(2, 132, 199, 0.76);
+      --hm-4: #24B44B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.32s var(--ease-smooth), color 0.32s var(--ease-smooth);
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px 22px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Frosted Liquid Glass Card */
+    .glass {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(155%);
+      -webkit-backdrop-filter: blur(24px) saturate(155%);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      box-shadow: var(--glass-shadow);
+      transition:
+        transform 0.32s var(--ease-spring),
+        background-color 0.26s var(--ease-smooth),
+        border-color 0.26s var(--ease-smooth),
+        box-shadow 0.32s var(--ease-spring);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in { animation: fadeUp 0.46s var(--ease-spring) both; }
+
+    /* Duotone Icon System */
+    .ico {
+      width: 16px;
+      height: 16px;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .ico-lg { width: 19px; height: 19px; }
+    .kpi-icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .kpi-icon-box.blue { background: rgba(10, 132, 255, 0.13); color: var(--accent-blue); }
+    .kpi-icon-box.green { background: rgba(48, 209, 88, 0.13); color: var(--accent-green); }
+    .kpi-icon-box.purple { background: rgba(191, 90, 242, 0.14); color: var(--accent-purple); }
+    .kpi-icon-box.orange { background: rgba(255, 159, 10, 0.14); color: var(--accent-orange); }
+    .kpi-icon-box.cyan { background: rgba(90, 200, 250, 0.14); color: var(--accent-cyan); }
+    .kpi-icon-box.pink { background: rgba(255, 55, 95, 0.14); color: var(--accent-pink); }
+
+    /* Header Bar */
+    .topbar {
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-radius: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: var(--accent-blue);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 14px rgba(10, 132, 255, 0.26);
+      flex-shrink: 0;
+      transition: transform 0.32s var(--ease-spring);
+    }
+    .brand-icon:hover { transform: scale(1.05); }
+    .brand-title { font-size: 16.5px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      display: inline-block;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--pill-bg);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      gap: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.24s var(--ease-spring), color 0.24s var(--ease-smooth), transform 0.2s var(--ease-spring);
+    }
+    .seg-btn:hover { color: var(--text-primary); }
+    .seg-btn:active { transform: scale(0.96); }
+    .seg-btn.active {
+      background: var(--pill-active-bg);
+      color: var(--text-primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    .select-glass, .btn-glass {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--pill-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      padding: 7px 12px;
+      cursor: pointer;
+      transition: background-color 0.24s var(--ease-smooth), border-color 0.24s var(--ease-smooth), transform 0.24s var(--ease-spring);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      outline: none;
+      white-space: nowrap;
+    }
+    .select-glass:hover, .btn-glass:hover {
+      background: var(--pill-hover);
+      border-color: var(--glass-border-strong);
+      transform: translateY(-1px);
+    }
+    .btn-glass:active { transform: scale(0.97); }
+    .select-glass option { background: #181b22; color: #fff; }
+    html[data-theme="light"] .select-glass option { background: #fff; color: #111827; }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      color: #fff;
+      border-color: transparent;
+    }
+    .btn-primary:hover {
+      background: var(--accent-blue-hover);
+      border-color: transparent;
+    }
+    .btn-sm { font-size: 11px; padding: 5px 10px; gap: 5px; }
+
+    .num {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* KPI Bento Grid — Spacious 3x2 Layout */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 980px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+    .kpi-card {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 142px;
+    }
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-strong);
+    }
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .kpi-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .kpi-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .kpi-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .kpi-badge.up { background: rgba(48, 209, 88, 0.14); color: var(--accent-green); }
+    .kpi-badge.down { background: rgba(255, 55, 95, 0.14); color: var(--accent-pink); }
+    .kpi-badge.info { background: rgba(10, 132, 255, 0.14); color: var(--accent-blue); }
+    .kpi-badge.purple { background: rgba(191, 90, 242, 0.15); color: var(--accent-purple); }
+    .kpi-badge.orange { background: rgba(255, 159, 10, 0.16); color: var(--accent-orange); }
+
+    .kpi-value {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .kpi-breakdown {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+    .kb-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .kb-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .mini-stack {
+      height: 6px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+      background: var(--pill-bg);
+      margin-top: 8px;
+    }
+    .mini-stack > div {
+      border-radius: 999px;
+      transition: width 0.55s var(--ease-spring);
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 980px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .panel {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .panel-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .panel-desc { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+    .panel-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    /* Charts */
+    .chart-wrap { position: relative; width: 100%; direction: ltr; }
+    .chart-svg { width: 100%; height: auto; display: block; overflow: visible; }
+
+    /* Heatmap */
+    .heatmap-scroll { overflow-x: auto; padding-bottom: 4px; direction: ltr; }
+    .hm-outer { display: inline-flex; flex-direction: column; gap: 6px; }
+    .hm-months {
+      display: grid;
+      grid-auto-flow: column;
+      gap: 4px;
+      padding-left: 28px;
+      font-size: 10.5px;
+      color: var(--text-tertiary);
+    }
+    .hm-body { display: flex; gap: 6px; align-items: flex-start; }
+    .hm-days {
+      display: grid;
+      grid-template-rows: repeat(7, 14px);
+      gap: 4px;
+      font-size: 10px;
+      color: var(--text-tertiary);
+      width: 22px;
+      text-align: right;
+      line-height: 14px;
+    }
+    .heatmap-grid {
+      display: grid;
+      grid-auto-flow: column;
+      grid-template-rows: repeat(7, 14px);
+      gap: 4px;
+      width: max-content;
+    }
+    .hm-cell {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      background: var(--hm-0);
+      transition: transform 0.22s var(--ease-spring), opacity 0.2s var(--ease-smooth);
+      cursor: pointer;
+    }
+    .hm-cell:hover { transform: scale(1.28); z-index: 2; }
+    .hm-cell[data-level="1"] { background: var(--hm-1); }
+    .hm-cell[data-level="2"] { background: var(--hm-2); }
+    .hm-cell[data-level="3"] { background: var(--hm-3); }
+    .hm-cell[data-level="4"] { background: var(--hm-4); }
+
+    .hm-legend {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    .hm-legend-box { width: 11px; height: 11px; border-radius: 3px; }
+
+    /* Donut */
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .donut-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      min-width: 190px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.22s var(--ease-smooth), transform 0.22s var(--ease-spring);
+    }
+    .legend-item:hover { background: var(--row-hover); transform: translateX(-2px); }
+    .legend-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Folder Accordion List */
+    .folder-list { display: flex; flex-direction: column; gap: 10px; }
+    .folder-item {
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      background: var(--glass-nested);
+      overflow: hidden;
+      transition: border-color 0.26s var(--ease-smooth), background-color 0.26s var(--ease-smooth);
+    }
+    .folder-item.open { border-color: var(--glass-border-strong); }
+    .folder-header {
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.22s var(--ease-smooth);
+      flex-wrap: wrap;
+    }
+    .folder-header:hover { background: var(--row-hover); }
+    .folder-main {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 220px;
+      flex: 1;
+    }
+    .chevron {
+      width: 17px;
+      height: 17px;
+      color: var(--text-tertiary);
+      flex-shrink: 0;
+      transition: transform 0.34s var(--ease-spring), color 0.22s var(--ease-smooth);
+    }
+    html[dir="rtl"] .chevron { transform: rotate(180deg); }
+    .folder-item.open .chevron { transform: rotate(90deg); color: var(--accent-blue); }
+
+    .folder-icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(10, 132, 255, 0.12);
+      color: var(--accent-blue);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .folder-name { font-size: 13.5px; font-weight: 700; color: var(--text-primary); }
+    .folder-path { font-size: 11px; color: var(--text-tertiary); font-family: var(--font-mono); }
+
+    .folder-metrics {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .fm-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      min-width: 68px;
+    }
+    .fm-label { font-size: 10px; color: var(--text-tertiary); }
+    .fm-val { font-size: 13px; font-weight: 700; }
+
+    .folder-body-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.36s var(--ease-spring);
+    }
+    .folder-item.open .folder-body-wrap { grid-template-rows: 1fr; }
+    .folder-body-inner { overflow: hidden; }
+    .folder-chats {
+      border-top: 1px solid var(--divider);
+      padding: 6px 14px 12px;
+      background: rgba(0, 0, 0, 0.08);
+    }
+    html[data-theme="light"] .folder-chats { background: rgba(15, 23, 42, 0.02); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th {
+      text-align: start;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-tertiary);
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--divider);
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--divider);
+      vertical-align: middle;
+    }
+    tbody tr { transition: background-color 0.2s var(--ease-smooth); }
+    tbody tr:hover { background: var(--row-hover); }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .bar-track {
+      width: 100px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.55s var(--ease-spring);
+    }
+    .model-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 1px solid var(--glass-border);
+      margin: 1px;
+      white-space: nowrap;
+    }
+
+    /* Tooltip */
+    .tooltip {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(5px) scale(0.98);
+      transition: opacity 0.16s var(--ease-smooth), transform 0.2s var(--ease-spring);
+      background: var(--glass-elevated);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--glass-border-strong);
+      border-radius: 14px;
+      padding: 10px 13px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.30);
+      font-size: 12px;
+      min-width: 185px;
+      color: var(--text-primary);
+    }
+    .tooltip.show { opacity: 1; transform: translateY(0) scale(1); }
+    .tt-title { font-weight: 700; margin-bottom: 5px; font-size: 12.5px; }
+    .tt-row { display: flex; justify-content: space-between; gap: 14px; color: var(--text-secondary); margin-top: 2px; }
+    .tt-row b { color: var(--text-primary); }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-tertiary);
+      padding-top: 4px;
+    }
+
+    .spin { animation: spin 0.75s linear infinite; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* Clean Vector PDF Print Stylesheet */
+    @media print {
+      body { background: #ffffff !important; color: #111827 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .controls, .panel-actions, .folder-exp-btn, .tooltip { display: none !important; }
+      .container { max-width: 100%; padding: 8px; gap: 12px; }
+      .glass {
+        background: #ffffff !important;
+        border: 1px solid #e5e7eb !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        break-inside: avoid;
+      }
+      .kpi-grid { grid-template-columns: repeat(3, 1fr) !important; }
+      .grid-2 { grid-template-columns: 1fr !important; }
+      .folder-item { break-inside: avoid; background: #f9fafb !important; border-color: #e5e7eb !important; }
+      .text-secondary, .kpi-label, .panel-desc { color: #4b5563 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="tooltip" class="tooltip"></div>
+
+  <div class="container">
+    <!-- Top Bar -->
+    <header class="glass topbar animate-in">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 17C7.5 17 8.5 7 12 7C15.5 7 16.5 14 20 14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="12" cy="7" r="2.2" fill="#fff"/>
+            <circle cx="20" cy="14" r="2.2" fill="#fff"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title" data-i18n="title">ردیاب مصرف توکن آنتی‌گریویتی</div>
+          <div class="brand-sub">
+            <span class="live-dot"></span>
+            <span id="updatedAt" class="num">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="segmented" id="rangeGroup">
+          <button class="seg-btn" data-range="7d" data-i18n="r7">۷ روز</button>
+          <button class="seg-btn" data-range="30d" data-i18n="r30">۳۰ روز</button>
+          <button class="seg-btn" data-range="90d" data-i18n="r90">۹۰ روز</button>
+          <button class="seg-btn active" data-range="all" data-i18n="rAll">همه</button>
+        </div>
+
+        <select id="modelSelect" class="select-glass" aria-label="Model filter">
+          <option value="all">همه مدل‌ها</option>
+        </select>
+
+        <button id="exportPngBtn" class="btn-glass" title="Export PNG">
+          <svg class="ico" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="4" width="18" height="16" rx="3" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="8.5" cy="9.5" r="1.5" fill="currentColor"/>
+            <path d="M21 15l-4.5-4.5L9 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-i18n="exportPng">عکس PNG</span>
+        </button>
+
+        <button id="exportPdfBtn" class="btn-glass" title="Export PDF">
+          <svg class="ico" viewBox="0 0 24 24" fill="none">
+            <path d="M6 3h8l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M14 3v5h5M9 13h6M9 17h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span data-i18n="exportPdf">PDF</span>
+        </button>
+
+        <button id="exportBtn" class="btn-glass" title="Export CSV">
+          <svg class="ico" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span data-i18n="exportCsv">CSV</span>
+        </button>
+
+        <button id="langBtn" class="btn-glass" title="Switch language">
+          <svg class="ico" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.8"/>
+            <ellipse cx="12" cy="12" rx="4" ry="9" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M3.5 9h17M3.5 15h17" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+          <span id="langText">EN</span>
+        </button>
+
+        <button id="themeBtn" class="btn-glass" title="Toggle theme" aria-label="Toggle theme"></button>
+
+        <button id="refreshBtn" class="btn-glass btn-primary">
+          <svg id="refreshIcon" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/>
+          </svg>
+          <span data-i18n="refresh">به‌روزرسانی</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- KPI Bento Cards (Clean 3x2) -->
+    <section class="kpi-grid animate-in" style="animation-delay: 35ms" id="kpiGrid"></section>
+
+    <!-- Daily Curve + Model Donut -->
+    <section class="grid-2 animate-in" style="animation-delay: 70ms">
+      <div class="glass panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">
+              <svg class="ico ico-lg" style="color:var(--accent-blue)" viewBox="0 0 24 24" fill="none">
+                <path d="M3 17l5-5 4 3 8-8v11H3v-1z" fill="currentColor" fill-opacity="0.18"/>
+                <path d="M3 17l5-5 4 3 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3 20h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/>
+              </svg>
+              <span data-i18n="dailyCurveTitle">روند منحنی مصرف روزانه</span>
+            </div>
+            <div class="panel-desc" data-i18n="dailyCurveDesc">نمایش پیوسته همراه با خط میانگین روزانه و نقطه اوج</div>
+          </div>
+          <div class="segmented" id="curveModeGroup">
+            <button class="seg-btn active" data-mode="total" data-i18n="modeTotal">کل توکن</button>
+            <button class="seg-btn" data-mode="fresh" data-i18n="modeFresh">ورودی + خروجی</button>
+            <button class="seg-btn" data-mode="calls" data-i18n="modeCalls">درخواست‌ها</button>
+          </div>
+        </div>
+        <div class="chart-wrap" id="dailyChartWrap"></div>
+      </div>
+
+      <div class="glass panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">
+              <svg class="ico ico-lg" style="color:var(--accent-purple)" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M12 3.5V12l6 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span data-i18n="modelShareTitle">سهم هر مدل</span>
+            </div>
+            <div class="panel-desc" data-i18n="modelShareDesc">برای فیلتر روی هر مدل کلیک کنید یا هاور بگیرید</div>
+          </div>
+        </div>
+        <div class="donut-wrap" id="donutWrap"></div>
+      </div>
+    </section>
+
+    <!-- Usage by Folder (Accordion + Per-Folder Export) -->
+    <section class="glass panel animate-in" style="animation-delay: 105ms">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">
+            <svg class="ico ico-lg" style="color:var(--accent-blue)" viewBox="0 0 24 24" fill="none">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+            <span data-i18n="folderSectionTitle">مصرف به تفکیک پوشه و چت‌های زیرمجموعه</span>
+            <span class="kpi-badge info num" id="folderCountBadge">0</span>
+          </div>
+          <div class="panel-desc" data-i18n="folderSectionDesc">روی هر پوشه کلیک کنید تا تمام چت‌های همان پوشه و مصرف دقیق هرکدام باز شود</div>
+        </div>
+        <div class="panel-actions">
+          <div class="segmented" id="projectViewGroup">
+            <button class="seg-btn active" data-pview="projects" data-i18n="viewByProject">بر اساس پروژه</button>
+            <button class="seg-btn" data-pview="allchats" data-i18n="viewAllChats">همه چت‌ها</button>
+          </div>
+          <button id="toggleAllFoldersBtn" class="btn-glass btn-sm" data-i18n="expandAll">باز کردن همه</button>
+          <button id="exportFoldersCsvBtn" class="btn-glass btn-sm" data-i18n="expFoldersCsv">CSV پروژه‌ها</button>
+          <button id="exportFoldersMdBtn" class="btn-glass btn-sm" data-i18n="expFoldersMd">Markdown</button>
+          <button id="exportFoldersJsonBtn" class="btn-glass btn-sm" data-i18n="expFoldersJson">JSON</button>
+        </div>
+      </div>
+      <div class="folder-list" id="folderList"></div>
+    </section>
+
+    <!-- Heatmap Calendar + 24-Hour Peak Bars/Curve -->
+    <section class="grid-2 animate-in" style="animation-delay: 140ms">
+      <div class="glass panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">
+              <svg class="ico ico-lg" style="color:var(--accent-green)" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="5" width="18" height="16" rx="3" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M8 3v4M16 3v4M3 10h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <rect x="7" y="13" width="3" height="3" rx="0.8" fill="currentColor"/>
+                <rect x="13" y="13" width="3" height="3" rx="0.8" fill="currentColor" opacity="0.6"/>
+              </svg>
+              <span data-i18n="heatmapTitle">تقویم حرارتی فعالیت (۶ ماه اخیر)</span>
+            </div>
+            <div class="panel-desc" data-i18n="heatmapDesc">شدت مصرف روزانه توکن در هر روز</div>
+          </div>
+          <div class="hm-legend">
+            <span data-i18n="less">کمتر</span>
+            <span class="hm-legend-box" style="background:var(--hm-0)"></span>
+            <span class="hm-legend-box" style="background:var(--hm-1)"></span>
+            <span class="hm-legend-box" style="background:var(--hm-2)"></span>
+            <span class="hm-legend-box" style="background:var(--hm-3)"></span>
+            <span class="hm-legend-box" style="background:var(--hm-4)"></span>
+            <span data-i18n="more">بیشتر</span>
+          </div>
+        </div>
+        <div class="heatmap-scroll" id="heatmapWrap"></div>
+      </div>
+
+      <div class="glass panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">
+              <svg class="ico ico-lg" style="color:var(--accent-cyan)" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span data-i18n="hourlyTitle">ساعات اوج مصرف (۲۴ ساعته)</span>
+            </div>
+            <div class="panel-desc" data-i18n="hourlyDesc">توزیع مصرف توکن در ساعات شبانه‌روز</div>
+          </div>
+          <span class="kpi-badge info num" id="peakHourBadge">—</span>
+        </div>
+        <div class="chart-wrap" id="hourlyChartWrap"></div>
+      </div>
+    </section>
+
+    <!-- Graphical Model Table -->
+    <section class="glass panel animate-in" style="animation-delay: 175ms">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">
+            <svg class="ico ico-lg" style="color:var(--accent-purple)" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="4" width="16" height="16" rx="3" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M9 9h6v6H9z" fill="currentColor" fill-opacity="0.32" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span data-i18n="modelTableTitle">جدول گرافیکی تفکیک مدل‌ها</span>
+          </div>
+          <div class="panel-desc" data-i18n="modelTableDesc">جزئیات کامل ورودی، کش، خروجی، تعداد درخواست و ساب‌ایجنت به تفکیک مدل</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="colModel">مدل</th>
+              <th data-i18n="colShare">سهم</th>
+              <th data-i18n="colTotal">کل توکن</th>
+              <th data-i18n="colInput">ورودی</th>
+              <th data-i18n="colCache">کش (Cache)</th>
+              <th data-i18n="colOutput">خروجی</th>
+              <th data-i18n="colCacheRate">نرخ کش</th>
+              <th data-i18n="colCalls">درخواست</th>
+              <th data-i18n="colSubs">ساب‌ایجنت</th>
+              <th data-i18n="colLast">آخرین استفاده</th>
+            </tr>
+          </thead>
+          <tbody id="modelTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="footer-note">Antigravity Token Tracker • Local Private Analytics</div>
+  </div>
+
+  <script>
+    // ==================== Duotone SVG Icon Library ====================
+    const ICONS = {
+      sun: `<svg class="ico" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+      moon: `<svg class="ico" viewBox="0 0 24 24" fill="none"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
+      layers: `<svg class="ico ico-lg" viewBox="0 0 24 24" fill="none"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      trend: `<svg class="ico ico-lg" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.7"/><path d="M7 15l3.5-3.5 2.5 2.5L17 9.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 9.5h3v3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      bolt: `<svg class="ico ico-lg" viewBox="0 0 24 24" fill="none"><path d="M13 2L4.5 13.5H12L11 22l8.5-11.5H12L13 2z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
+      flame: `<svg class="ico ico-lg" viewBox="0 0 24 24" fill="none"><path d="M12 2.5c2.2 3.2 6 5.6 6 10.5a6 6 0 1 1-12 0c0-2.4 1.1-4.5 2.4-6.2.2 1.8 1.4 2.7 2.4 2.7C11.8 9.5 12 6 12 2.5z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
+      folder: `<svg class="ico ico-lg" viewBox="0 0 24 24" fill="none"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
+      nodes: `<svg class="ico ico-lg" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="5.5" r="2.8" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.8"/><circle cx="5.5" cy="18" r="2.8" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.8"/><circle cx="18.5" cy="18" r="2.8" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 8l-3.6 7.4M13.5 8l3.6 7.4M8.3 18h7.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+      download: `<svg class="ico" style="width:13px;height:13px" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`
+    };
+
+    const I18N = {
+      fa: {
+        title: "ردیاب مصرف توکن آنتی‌گریویتی",
+        r7: "۷ روز", r30: "۳۰ روز", r90: "۹۰ روز", rAll: "همه",
+        allModels: "همه مدل‌ها",
+        exportPng: "عکس PNG", exportPdf: "PDF", exportCsv: "CSV",
+        refresh: "به‌روزرسانی",
+        kpiTotal: "مصرف کل توکن",
+        kpiWeek: "مصرف ۷ روز اخیر",
+        kpiPrevWeek: "هفته قبل",
+        kpiToday: "مصرف امروز",
+        kpiDays: "روزهای فعال",
+        kpiModels: "پروژه‌ها و مکالمات",
+        kpiSubs: "ساب‌ایجنت و ابزارها",
+        cacheHit: "کش",
+        streak: "استریک فعلی",
+        best: "بهترین رکورد",
+        calls: "درخواست",
+        convs: "مکالمه",
+        foldersWord: "پروژه",
+        tools: "اجرای ابزار",
+        modelsWord: "مدل",
+        dailyCurveTitle: "روند منحنی مصرف روزانه",
+        dailyCurveDesc: "نمایش پیوسته همراه با خط میانگین روزانه و نقطه اوج",
+        avgDaily: "میانگین",
+        peakLabel: "اوج",
+        modeTotal: "کل توکن",
+        modeFresh: "ورودی + خروجی",
+        modeCalls: "درخواست‌ها",
+        modelShareTitle: "سهم هر مدل",
+        modelShareDesc: "برای فیلتر روی هر مدل کلیک کنید یا هاور بگیرید",
+        folderSectionTitle: "مصرف به تفکیک پروژه و چت‌های زیرمجموعه",
+        folderSectionDesc: "روی هر پروژه کلیک کنید تا تمام چت‌های همان پروژه باز شود، یا نمای «همه چت‌ها» را ببینید",
+        viewByProject: "بر اساس پروژه",
+        viewAllChats: "همه چت‌ها",
+        colProject: "پروژه",
+        expandAll: "باز کردن همه",
+        collapseAll: "بستن همه",
+        expFoldersCsv: "CSV پروژه‌ها",
+        expFoldersMd: "Markdown",
+        expFoldersJson: "JSON",
+        folderExportBtn: "CSV",
+        chatsWord: "چت",
+        generalFolder: "عمومی / بدون پروژه",
+        heatmapTitle: "تقویم حرارتی فعالیت (۶ ماه اخیر)",
+        heatmapDesc: "شدت مصرف روزانه توکن در هر روز",
+        less: "کمتر", more: "بیشتر",
+        hourlyTitle: "ساعات اوج مصرف (۲۴ ساعته)",
+        hourlyDesc: "توزیع مصرف توکن در ساعات شبانه‌روز",
+        peakHourPrefix: "اوج: ",
+        modelTableTitle: "جدول گرافیکی تفکیک مدل‌ها",
+        modelTableDesc: "جزئیات کامل ورودی، کش، خروجی، تعداد درخواست و ساب‌ایجنت به تفکیک مدل",
+        colModel: "مدل", colShare: "سهم", colTotal: "کل توکن", colInput: "ورودی",
+        colCache: "کش", colOutput: "خروجی", colCacheRate: "نرخ کش",
+        colCalls: "درخواست", colSubs: "ساب‌ایجنت", colLast: "آخرین استفاده",
+        colConv: "چت / مکالمه", colModels: "مدل‌ها", colDate: "تاریخ", colTools: "ابزار",
+        totalLabel: "مجموع",
+        noData: "داده‌ای ثبت نشده است",
+        updatedPrefix: "آخرین همگام‌سازی: "
+      },
+      en: {
+        title: "Antigravity Token Tracker",
+        r7: "7D", r30: "30D", r90: "90D", rAll: "All",
+        allModels: "All Models",
+        exportPng: "PNG", exportPdf: "PDF", exportCsv: "CSV",
+        refresh: "Refresh",
+        kpiTotal: "Total Tokens",
+        kpiWeek: "Last 7 Days",
+        kpiPrevWeek: "Prev Week",
+        kpiToday: "Today",
+        kpiDays: "Active Days",
+        kpiModels: "Projects & Chats",
+        kpiSubs: "Subagents & Tools",
+        cacheHit: "Cache",
+        streak: "Current Streak",
+        best: "Best Streak",
+        calls: "calls",
+        convs: "chats",
+        foldersWord: "projects",
+        tools: "tool calls",
+        modelsWord: "models",
+        dailyCurveTitle: "Daily Token Usage Curve",
+        dailyCurveDesc: "Continuous trend with daily average line and peak highlight",
+        avgDaily: "Avg",
+        peakLabel: "Peak",
+        modeTotal: "Total Tokens",
+        modeFresh: "Input + Output",
+        modeCalls: "Invocations",
+        modelShareTitle: "Model Distribution",
+        modelShareDesc: "Hover to inspect or click any model to filter",
+        folderSectionTitle: "Usage by Project & Child Chats",
+        folderSectionDesc: "Click any project to expand its chats, or switch to All Chats view",
+        viewByProject: "By Project",
+        viewAllChats: "All Chats",
+        colProject: "Project",
+        expandAll: "Expand All",
+        collapseAll: "Collapse All",
+        expFoldersCsv: "Projects CSV",
+        expFoldersMd: "Markdown",
+        expFoldersJson: "JSON",
+        folderExportBtn: "CSV",
+        chatsWord: "chats",
+        generalFolder: "General (No Project)",
+        heatmapTitle: "Activity Heatmap (Last 6 Months)",
+        heatmapDesc: "Daily token intensity across the calendar",
+        less: "Less", more: "More",
+        hourlyTitle: "24-Hour Peak Usage",
+        hourlyDesc: "Token consumption by hour of day",
+        peakHourPrefix: "Peak: ",
+        modelTableTitle: "Model Breakdown Table",
+        modelTableDesc: "Input, cache read, output, invocations, and subagents per model",
+        colModel: "Model", colShare: "Share", colTotal: "Total", colInput: "Input",
+        colCache: "Cache Read", colOutput: "Output", colCacheRate: "Cache %",
+        colCalls: "Calls", colSubs: "Subagents", colLast: "Last Used",
+        colConv: "Chat", colModels: "Models", colDate: "Date", colTools: "Tools",
+        totalLabel: "Total",
+        noData: "No data recorded yet",
+        updatedPrefix: "Last synced: "
+      }
+    };
+
+    const state = {
+      lang: "fa",
+      range: "all",
+      model: "all",
+      curveMode: "total",
+      projectView: "projects",
+      openFolders: new Set(),
+      allExpanded: false,
+      data: null,
+      isMcpApp: window.parent !== window
+    };
+
+    const t = (k) => (I18N[state.lang] && I18N[state.lang][k]) || k;
+
+    function fmtCompact(n) {
+      const v = Number(n || 0);
+      if (v >= 1e9) return (v / 1e9).toFixed(2) + "B";
+      if (v >= 1e6) return (v / 1e6).toFixed(2) + "M";
+      if (v >= 1e3) return (v / 1e3).toFixed(1) + "K";
+      return v.toLocaleString("en-US");
+    }
+    function fmtExact(n) { return Number(n || 0).toLocaleString("en-US"); }
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    function downloadBlob(filename, mime, content) {
+      const blob = content instanceof Blob ? content : new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1200);
+    }
+
+    function csvCell(v) {
+      const s = String(v == null ? "" : v);
+      return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }
+
+    function exportFolders(format, folderKey = "") {
+      if (!state.isMcpApp) {
+        const q = new URLSearchParams({ range: state.range, model: state.model });
+        if (folderKey) q.set("folder", folderKey);
+        window.location.href = `/api/export/folders.${format}?` + q.toString();
+        return;
+      }
+      if (!state.data) return;
+      let folders = state.data.folders || [];
+      if (folderKey) folders = folders.filter((f) => f.folder_key === folderKey);
+      const slug = folderKey && folders[0] ? `folder-${folders[0].folder_name.replace(/[^\w-]+/g, "-")}` : "folders";
+
+      if (format === "json") {
+        downloadBlob(`antigravity-${slug}.json`, "application/json;charset=utf-8", JSON.stringify({ generated_at: state.data.generated_at, folders }, null, 2));
+      } else if (format === "md") {
+        const lines = [`# Antigravity Token Usage by Folder (${state.range})`, ""];
+        folders.forEach((f) => {
+          lines.push(`## ${f.folder_name} (\`${f.short_path}\`)`);
+          lines.push(`- Total: \`${fmtExact(f.total_tokens)}\` | Input: \`${fmtExact(f.input_tokens)}\` | Cache: \`${fmtExact(f.cache_read_tokens)}\` | Output: \`${fmtExact(f.output_tokens)}\` | Chats: \`${f.chat_count}\``);
+          lines.push("", "| Chat | Date | Models | Calls | Subagents | Total |", "| :--- | :---: | :--- | ---: | ---: | ---: |");
+          f.chats.forEach((c) => {
+            lines.push(`| ${c.title.replace(/\|/g, "/")} (\`${c.short_id}\`) | ${c.last_date} | ${c.models.join(", ")} | ${c.invocations} | ${c.subagents} | ${fmtExact(c.total_tokens)} |`);
+          });
+          lines.push("");
+        });
+        downloadBlob(`antigravity-${slug}.md`, "text/markdown;charset=utf-8", lines.join("\n"));
+      } else {
+        const rows = [["folder_name","folder_path","chat_id","chat_title","last_date","models","total_tokens","input_tokens","cache_read_tokens","output_tokens","invocations","tool_calls","subagents"]];
+        folders.forEach((f) => {
+          f.chats.forEach((c) => {
+            rows.push([f.folder_name, f.short_path, c.conversation_id, c.title, c.last_date, c.models.join(" | "), c.total_tokens, c.input_tokens, c.cache_read_tokens, c.output_tokens, c.invocations, c.tool_calls, c.subagents]);
+          });
+        });
+        downloadBlob(`antigravity-${slug}.csv`, "text/csv;charset=utf-8", "\uFEFF" + rows.map((r) => r.map(csvCell).join(",")).join("\n"));
+      }
+    }
+
+    // ==================== High-DPI Retina PNG Exporter (Zero External Deps) ====================
+    function exportDashboardPng() {
+      if (!state.data) return;
+      const d = state.data;
+      const k = d.kpis;
+      const isDark = (document.documentElement.getAttribute("data-theme") || "dark") === "dark";
+      const W = 1440, H = 1040, scale = 2;
+      const canvas = document.createElement("canvas");
+      canvas.width = W * scale;
+      canvas.height = H * scale;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(scale, scale);
+
+      const C = isDark ? {
+        bg: "#0b0d11", card: "#171a21", border: "rgba(255,255,255,0.10)",
+        text: "#f3f4f6", sub: "#9ca3af", dim: "#6b7280",
+        blue: "#0A84FF", green: "#30D158", purple: "#BF5AF2", cyan: "#5AC8FA", orange: "#FF9F0A",
+        track: "rgba(255,255,255,0.08)", grid: "rgba(255,255,255,0.07)"
+      } : {
+        bg: "#f3f5f8", card: "#ffffff", border: "rgba(15,23,42,0.09)",
+        text: "#111827", sub: "#4b5563", dim: "#9ca3af",
+        blue: "#007AFF", green: "#24B44B", purple: "#AF52DE", cyan: "#0284C7", orange: "#D97706",
+        track: "rgba(15,23,42,0.07)", grid: "rgba(15,23,42,0.07)"
+      };
+
+      const roundRect = (x, y, w, h, r) => {
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, r);
+      };
+
+      // Background
+      ctx.fillStyle = C.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Header
+      roundRect(36, 28, W - 72, 74, 20);
+      ctx.fillStyle = C.card;
+      ctx.fill();
+      ctx.strokeStyle = C.border;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      roundRect(56, 45, 40, 40, 12);
+      ctx.fillStyle = C.blue;
+      ctx.fill();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(64, 72);
+      ctx.bezierCurveTo(70, 72, 72, 56, 76, 56);
+      ctx.bezierCurveTo(80, 56, 82, 67, 88, 67);
+      ctx.stroke();
+
+      ctx.fillStyle = C.text;
+      ctx.font = "700 20px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText("Antigravity Token Tracker", 110, 64);
+      ctx.fillStyle = C.sub;
+      ctx.font = "500 13px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText(`Range: ${d.range.toUpperCase()}   •   Model: ${d.model_filter}   •   Synced: ${(d.generated_at || "").replace("T", " ")}`, 110, 84);
+
+      // 6 KPI Cards (3x2)
+      const kpis = [
+        { label: "Total Tokens", val: fmtCompact(k.total_tokens), sub: `In ${fmtCompact(k.input_tokens)} • Cache ${fmtCompact(k.cache_read_tokens)} • Out ${fmtCompact(k.output_tokens)}`, badge: `Cache ${k.cache_hit_rate}%`, color: C.blue },
+        { label: "Last 7 Days", val: fmtCompact(k.this_week_tokens), sub: `Prev Week: ${fmtCompact(k.prev_week_tokens)}`, badge: `${k.week_delta_pct >= 0 ? "+" : ""}${k.week_delta_pct}%`, color: k.week_delta_pct >= 0 ? C.green : "#FF375F" },
+        { label: "Today", val: fmtCompact(k.today_tokens), sub: `${fmtExact(k.today_invocations)} calls today`, badge: `${fmtExact(k.this_week_invocations)} / 7d`, color: C.green },
+        { label: "Active Days", val: fmtExact(k.active_days), sub: `Current Streak: ${k.current_streak_days}d • Best: ${k.longest_streak_days}d`, badge: `${k.current_streak_days}d streak`, color: C.orange },
+        { label: "Folders & Chats", val: fmtExact(k.conversations), sub: `${k.folders_count || 0} folders • ${k.models_count} models • ${fmtExact(k.invocations)} calls`, badge: `${k.folders_count || 0} folders`, color: C.purple },
+        { label: "Subagents & Tools", val: fmtExact(k.subagents), sub: `${fmtExact(k.tool_calls)} tool calls executed`, badge: `${fmtCompact(k.tool_calls)} tools`, color: C.cyan }
+      ];
+      const cardW = (W - 72 - 28) / 3, cardH = 114;
+      kpis.forEach((item, i) => {
+        const col = i % 3, row = Math.floor(i / 3);
+        const x = 36 + col * (cardW + 14), y = 120 + row * (cardH + 14);
+        roundRect(x, y, cardW, cardH, 18);
+        ctx.fillStyle = C.card;
+        ctx.fill();
+        ctx.strokeStyle = C.border;
+        ctx.stroke();
+
+        ctx.fillStyle = C.sub;
+        ctx.font = "600 13px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.fillText(item.label, x + 20, y + 30);
+
+        ctx.fillStyle = item.color;
+        ctx.font = "700 12px -apple-system, BlinkMacSystemFont, sans-serif";
+        const bw = ctx.measureText(item.badge).width;
+        ctx.fillText(item.badge, x + cardW - 20 - bw, y + 30);
+
+        ctx.fillStyle = C.text;
+        ctx.font = "800 30px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.fillText(item.val, x + 20, y + 70);
+
+        ctx.fillStyle = C.sub;
+        ctx.font = "500 12px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.fillText(item.sub, x + 20, y + 96);
+      });
+
+      // Daily Curve Card
+      const cy = 368, ch = 285, cw = 840;
+      roundRect(36, cy, cw, ch, 20);
+      ctx.fillStyle = C.card;
+      ctx.fill();
+      ctx.strokeStyle = C.border;
+      ctx.stroke();
+
+      ctx.fillStyle = C.text;
+      ctx.font = "700 15px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText("Daily Token Usage Curve", 58, cy + 32);
+
+      const series = d.daily || [];
+      if (series.length > 1) {
+        const vals = series.map((s) => s.total_tokens);
+        const maxV = Math.max(...vals, 1);
+        const px = 96, py = cy + 54, pw = cw - 86, ph = ch - 92;
+
+        ctx.strokeStyle = C.grid;
+        ctx.lineWidth = 1;
+        for (let g = 0; g <= 4; g++) {
+          const gy = py + (ph * g) / 4;
+          ctx.beginPath(); ctx.moveTo(px, gy); ctx.lineTo(px + pw, gy); ctx.stroke();
+          ctx.fillStyle = C.dim;
+          ctx.font = "500 11px -apple-system, sans-serif";
+          const lbl = fmtCompact(maxV * (1 - g / 4));
+          ctx.fillText(lbl, px - 10 - ctx.measureText(lbl).width, gy + 4);
+        }
+
+        const pts = series.map((s, i) => ({
+          x: px + (i / (series.length - 1)) * pw,
+          y: py + ph - (s.total_tokens / maxV) * ph
+        }));
+
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+          ctx.bezierCurveTo(
+            p1.x + (p2.x - p0.x) / 6, p1.y + (p2.y - p0.y) / 6,
+            p2.x - (p3.x - p1.x) / 6, p2.y - (p3.y - p1.y) / 6,
+            p2.x, p2.y
+          );
+        }
+        ctx.strokeStyle = C.blue;
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+
+        ctx.lineTo(pts[pts.length - 1].x, py + ph);
+        ctx.lineTo(pts[0].x, py + ph);
+        ctx.closePath();
+        ctx.fillStyle = isDark ? "rgba(10,132,255,0.12)" : "rgba(0,122,255,0.10)";
+        ctx.fill();
+      }
+
+      // Top Models Card (Right of curve)
+      const mx = 36 + cw + 16, mw = W - 72 - cw - 16;
+      roundRect(mx, cy, mw, ch, 20);
+      ctx.fillStyle = C.card;
+      ctx.fill();
+      ctx.strokeStyle = C.border;
+      ctx.stroke();
+
+      ctx.fillStyle = C.text;
+      ctx.font = "700 15px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText("Models Breakdown", mx + 22, cy + 32);
+
+      (d.models || []).slice(0, 6).forEach((m, idx) => {
+        const ry = cy + 62 + idx * 35;
+        ctx.fillStyle = m.color;
+        ctx.beginPath(); ctx.arc(mx + 28, ry, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = C.text;
+        ctx.font = "600 12.5px -apple-system, sans-serif";
+        ctx.fillText(m.display_name.slice(0, 28), mx + 42, ry + 4);
+        const rightTxt = `${fmtCompact(m.total_tokens)} (${m.share_pct}%)`;
+        ctx.fillStyle = C.sub;
+        ctx.fillText(rightTxt, mx + mw - 22 - ctx.measureText(rightTxt).width, ry + 4);
+        roundRect(mx + 42, ry + 11, mw - 64, 5, 3);
+        ctx.fillStyle = C.track; ctx.fill();
+        roundRect(mx + 42, ry + 11, Math.max(4, ((mw - 64) * m.share_pct) / 100), 5, 3);
+        ctx.fillStyle = m.color; ctx.fill();
+      });
+
+      // Top Folders Card (Bottom)
+      const fy = cy + ch + 18, fh = H - fy - 34;
+      roundRect(36, fy, W - 72, fh, 20);
+      ctx.fillStyle = C.card;
+      ctx.fill();
+      ctx.strokeStyle = C.border;
+      ctx.stroke();
+
+      ctx.fillStyle = C.text;
+      ctx.font = "700 15px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText("Top Folders Breakdown", 58, fy + 32);
+
+      const fList = (d.folders || []).slice(0, 8);
+      const colW = (W - 72 - 64) / 2;
+      fList.forEach((f, idx) => {
+        const col = idx % 2, row = Math.floor(idx / 2);
+        const fx = 58 + col * (colW + 24), fyy = fy + 64 + row * 68;
+        ctx.fillStyle = C.text;
+        ctx.font = "700 13.5px -apple-system, sans-serif";
+        ctx.fillText(`${f.folder_name}  (${f.chat_count} chats)`, fx, fyy);
+        const valStr = `${fmtCompact(f.total_tokens)}  •  ${f.share_pct}%`;
+        ctx.fillStyle = C.blue;
+        ctx.fillText(valStr, fx + colW - ctx.measureText(valStr).width, fyy);
+        ctx.fillStyle = C.dim;
+        ctx.font = "500 11px ui-monospace, monospace";
+        ctx.fillText(f.short_path, fx, fyy + 17);
+        roundRect(fx, fyy + 26, colW, 6, 3);
+        ctx.fillStyle = C.track; ctx.fill();
+        roundRect(fx, fyy + 26, Math.max(4, (colW * f.share_pct) / 100), 6, 3);
+        ctx.fillStyle = C.blue; ctx.fill();
+      });
+
+      canvas.toBlob((blob) => {
+        if (blob) downloadBlob(`antigravity-token-report-${(d.generated_at || "export").slice(0, 10)}.png`, "image/png", blob);
+      }, "image/png");
+    }
+
+    // Tooltip
+    const ttEl = document.getElementById("tooltip");
+    function showTooltip(evt, html) {
+      ttEl.innerHTML = html;
+      ttEl.classList.add("show");
+      moveTooltip(evt);
+    }
+    function moveTooltip(evt) {
+      const pad = 14;
+      let x = evt.clientX + pad, y = evt.clientY + pad;
+      const r = ttEl.getBoundingClientRect();
+      if (x + r.width > window.innerWidth - 10) x = evt.clientX - r.width - pad;
+      if (y + r.height > window.innerHeight - 10) y = evt.clientY - r.height - pad;
+      ttEl.style.left = Math.max(8, x) + "px";
+      ttEl.style.top = Math.max(8, y) + "px";
+    }
+    function hideTooltip() { ttEl.classList.remove("show"); }
+
+    function updateThemeButton(theme) {
+      document.getElementById("themeBtn").innerHTML = theme === "dark" ? ICONS.sun : ICONS.moon;
+    }
+
+    function applyLanguage() {
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === "fa" ? "rtl" : "ltr";
+      document.getElementById("langText").textContent = state.lang === "fa" ? "EN" : "فارسی";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        el.textContent = t(el.getAttribute("data-i18n"));
+      });
+      document.getElementById("toggleAllFoldersBtn").textContent = state.allExpanded ? t("collapseAll") : t("expandAll");
+      if (state.data) renderAll(state.data);
+    }
+
+    function smoothPath(points) {
+      if (!points.length) return "";
+      if (points.length === 1) return `M ${points[0].x} ${points[0].y}`;
+      let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+      for (let i = 0; i < points.length - 1; i++) {
+        const p0 = points[Math.max(0, i - 1)];
+        const p1 = points[i];
+        const p2 = points[i + 1];
+        const p3 = points[Math.min(points.length - 1, i + 2)];
+        const cp1x = p1.x + (p2.x - p0.x) / 6;
+        const cp1y = p1.y + (p2.y - p0.y) / 6;
+        const cp2x = p2.x - (p3.x - p1.x) / 6;
+        const cp2y = p2.y - (p3.y - p1.y) / 6;
+        d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+      }
+      return d;
+    }
+
+    function renderKPIs(data) {
+      const k = data.kpis;
+      const tot = k.total_tokens || 1;
+      const pIn = Math.max((k.input_tokens / tot) * 100, k.input_tokens > 0 ? 1.5 : 0);
+      const pCache = Math.max((k.cache_read_tokens / tot) * 100, k.cache_read_tokens > 0 ? 1.5 : 0);
+      const pOut = Math.max((k.output_tokens / tot) * 100, k.output_tokens > 0 ? 1.5 : 0);
+      const deltaSign = k.week_delta_pct >= 0 ? "+" : "";
+      const deltaCls = k.week_delta_pct >= 0 ? "up" : "down";
+
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="glass kpi-card">
+          <div class="kpi-top">
+            <div class="kpi-title-group">
+              <div class="kpi-icon-box blue">${ICONS.layers}</div>
+              <span class="kpi-label">${t("kpiTotal")}</span>
+            </div>
+            <span class="kpi-badge info">${t("cacheHit")} <span class="num">${k.cache_hit_rate}%</span></span>
+          </div>
+          <div class="kpi-value num">${fmtCompact(k.total_tokens)}</div>
+          <div>
+            <div class="kpi-breakdown">
+              <span class="kb-item"><span class="kb-dot" style="background:var(--accent-blue)"></span>${t("colInput")}: <b class="num">${fmtCompact(k.input_tokens)}</b></span>
+              <span class="kb-item"><span class="kb-dot" style="background:var(--accent-cyan)"></span>${t("colCache")}: <b class="num">${fmtCompact(k.cache_read_tokens)}</b></span>
+              <span class="kb-item"><span class="kb-dot" style="background:var(--accent-purple)"></span>${t("colOutput")}: <b class="num">${fmtCompact(k.output_tokens)}</b></span>
+            </div>
+            <div class="mini-stack">
+              <div style="width:${pIn}%;background:var(--accent-blue)"></div>
+              <div style="width:${pCache}%;background:var(--accent-cyan)"></div>
+              <div style="width:${pOut}%;background:var(--accent-purple)"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass kpi-card">
+          <div class="kpi-top">
+            <div class="kpi-title-group">
+              <div class="kpi-icon-box green">${ICONS.trend}</div>
+              <span class="kpi-label">${t("kpiWeek")}</span>
+            </div>
+            <span class="kpi-badge ${deltaCls} num">${deltaSign}${k.week_delta_pct}%</span>
+          </div>
+          <div class="kpi-value num">${fmtCompact(k.this_week_tokens)}</div>
+          <div class="kpi-sub">
+            <span>${t("kpiPrevWeek")}: <b class="num">${fmtCompact(k.prev_week_tokens)}</b></span>
+            <span class="num">${fmtExact(k.this_week_invocations)} ${t("calls")}</span>
+          </div>
+        </div>
+
+        <div class="glass kpi-card">
+          <div class="kpi-top">
+            <div class="kpi-title-group">
+              <div class="kpi-icon-box cyan">${ICONS.bolt}</div>
+              <span class="kpi-label">${t("kpiToday")}</span>
+            </div>
+            <span class="kpi-badge up"><span class="num">${fmtExact(k.today_invocations)}</span> ${t("calls")}</span>
+          </div>
+          <div class="kpi-value num">${fmtCompact(k.today_tokens)}</div>
+          <div class="kpi-sub">
+            <span>${t("kpiWeek")}: <b class="num">${fmtCompact(k.this_week_tokens)}</b></span>
+            <span>${t("colCalls")}: <b class="num">${fmtExact(k.invocations)}</b></span>
+          </div>
+        </div>
+
+        <div class="glass kpi-card">
+          <div class="kpi-top">
+            <div class="kpi-title-group">
+              <div class="kpi-icon-box orange">${ICONS.flame}</div>
+              <span class="kpi-label">${t("kpiDays")}</span>
+            </div>
+            <span class="kpi-badge orange num">${k.current_streak_days}d</span>
+          </div>
+          <div class="kpi-value num">${fmtExact(k.active_days)}</div>
+          <div class="kpi-sub">
+            <span>${t("streak")}: <b class="num">${k.current_streak_days}d</b></span>
+            <span>${t("best")}: <b class="num">${k.longest_streak_days}d</b></span>
+          </div>
+        </div>
+
+        <div class="glass kpi-card">
+          <div class="kpi-top">
+            <div class="kpi-title-group">
+              <div class="kpi-icon-box purple">${ICONS.folder}</div>
+              <span class="kpi-label">${t("kpiModels")}</span>
+            </div>
+            <span class="kpi-badge purple"><span class="num">${k.folders_count || 0}</span> ${t("foldersWord")}</span>
+          </div>
+          <div class="kpi-value num">${fmtExact(k.conversations)}</div>
+          <div class="kpi-sub">
+            <span><b class="num">${k.models_count}</b> ${t("modelsWord")}</span>
+            <span><b class="num">${fmtExact(k.invocations)}</b> ${t("calls")}</span>
+          </div>
+        </div>
+
+        <div class="glass kpi-card">
+          <div class="kpi-top">
+            <div class="kpi-title-group">
+              <div class="kpi-icon-box pink">${ICONS.nodes}</div>
+              <span class="kpi-label">${t("kpiSubs")}</span>
+            </div>
+            <span class="kpi-badge info num">${fmtCompact(k.tool_calls)}</span>
+          </div>
+          <div class="kpi-value num">${fmtExact(k.subagents)}</div>
+          <div class="kpi-sub">
+            <span>Subagents</span>
+            <span><b class="num">${fmtExact(k.tool_calls)}</b> ${t("tools")}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDailyCurve(data) {
+      const wrap = document.getElementById("dailyChartWrap");
+      const series = data.daily || [];
+      if (!series.length) {
+        wrap.innerHTML = `<div style="padding:40px;text-align:center;color:var(--text-tertiary)">${t("noData")}</div>`;
+        return;
+      }
+
+      const mode = state.curveMode;
+      const values = series.map((d) => {
+        if (mode === "fresh") return d.input_tokens + d.output_tokens;
+        if (mode === "calls") return d.invocations;
+        return d.total_tokens;
+      });
+      const maxVal = Math.max(...values, 1);
+      const avgVal = values.reduce((a, b) => a + b, 0) / values.length;
+      const peakIdx = values.indexOf(Math.max(...values));
+
+      const W = 760, H = 264;
+      const padL = 56, padR = 18, padT = 26, padB = 32;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const pts = series.map((d, i) => {
+        const x = padL + (series.length === 1 ? plotW / 2 : (i / (series.length - 1)) * plotW);
+        const y = padT + plotH - (values[i] / maxVal) * plotH;
+        return { x, y, d, val: values[i] };
+      });
+
+      const linePath = smoothPath(pts);
+      const areaPath = `${linePath} L ${pts[pts.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${pts[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`;
+      const strokeColor = mode === "calls" ? "#BF5AF2" : (mode === "fresh" ? "#30D158" : "#0A84FF");
+      const avgY = padT + plotH - (avgVal / maxVal) * plotH;
+      const peakPt = pts[peakIdx];
+
+      let gridSvg = "";
+      for (let g = 0; g <= 4; g++) {
+        const y = padT + (plotH * g) / 4;
+        const lbl = fmtCompact(maxVal * (1 - g / 4));
+        gridSvg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--grid-line)" stroke-dasharray="3 4"/>`;
+        gridSvg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="var(--text-tertiary)" font-size="10.5">${lbl}</text>`;
+      }
+
+      const step = Math.max(1, Math.floor((series.length - 1) / 5));
+      let xTicks = "";
+      for (let i = 0; i < series.length; i += step) {
+        const p = pts[i];
+        xTicks += `<text x="${p.x}" y="${H - 8}" text-anchor="middle" fill="var(--text-tertiary)" font-size="10.5">${p.d.date.slice(5)}</text>`;
+      }
+      if ((series.length - 1) % step !== 0) {
+        const p = pts[series.length - 1];
+        xTicks += `<text x="${p.x}" y="${H - 8}" text-anchor="end" fill="var(--text-tertiary)" font-size="10.5">${p.d.date.slice(5)}</text>`;
+      }
+
+      const hitWidth = Math.max(6, plotW / Math.max(series.length, 1));
+      const hitRects = pts.map((p, idx) =>
+        `<rect x="${(p.x - hitWidth / 2).toFixed(1)}" y="${padT}" width="${hitWidth.toFixed(1)}" height="${plotH}" fill="transparent" data-idx="${idx}" class="curve-hit" style="cursor:crosshair"/>`
+      ).join("");
+
+      const peakAnchor = peakPt.x > W - 120 ? "end" : (peakPt.x < 120 ? "start" : "middle");
+
+      wrap.innerHTML = `
+        <svg class="chart-svg" viewBox="0 0 ${W} ${H}">
+          ${gridSvg}
+          ${xTicks}
+          <path d="${areaPath}" fill="${strokeColor}" fill-opacity="0.10"/>
+          <line x1="${padL}" y1="${avgY.toFixed(1)}" x2="${W - padR}" y2="${avgY.toFixed(1)}" stroke="${strokeColor}" stroke-opacity="0.42" stroke-width="1.2" stroke-dasharray="5 5"/>
+          <text x="${W - padR}" y="${(avgY - 5).toFixed(1)}" text-anchor="end" fill="${strokeColor}" font-size="10" font-weight="600" opacity="0.85">${t("avgDaily")}: ${fmtCompact(avgVal)}</text>
+          <path d="${linePath}" fill="none" stroke="${strokeColor}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          ${peakPt.val > 0 ? `
+            <circle cx="${peakPt.x.toFixed(1)}" cy="${peakPt.y.toFixed(1)}" r="4" fill="${strokeColor}" stroke="var(--bg-base)" stroke-width="2"/>
+            <text x="${peakPt.x.toFixed(1)}" y="${(peakPt.y - 9).toFixed(1)}" text-anchor="${peakAnchor}" fill="var(--text-primary)" font-size="10.5" font-weight="700">${t("peakLabel")}: ${fmtCompact(peakPt.val)}</text>
+          ` : ""}
+          <line id="curveCursor" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="${strokeColor}" stroke-opacity="0.45" stroke-dasharray="3 3" visibility="hidden"/>
+          <circle id="curveDot" cx="0" cy="0" r="5.5" fill="${strokeColor}" stroke="var(--bg-base)" stroke-width="2.2" visibility="hidden"/>
+          ${hitRects}
+        </svg>
+      `;
+
+      const cursor = wrap.querySelector("#curveCursor");
+      const dot = wrap.querySelector("#curveDot");
+      wrap.querySelectorAll(".curve-hit").forEach((rect) => {
+        rect.addEventListener("mouseenter", (evt) => {
+          const p = pts[Number(rect.dataset.idx)];
+          cursor.setAttribute("x1", p.x);
+          cursor.setAttribute("x2", p.x);
+          cursor.setAttribute("visibility", "visible");
+          dot.setAttribute("cx", p.x);
+          dot.setAttribute("cy", p.y);
+          dot.setAttribute("visibility", "visible");
+          showTooltip(evt, `
+            <div class="tt-title num">${p.d.date}</div>
+            <div class="tt-row"><span>${t("colTotal")}</span><b class="num">${fmtExact(p.d.total_tokens)}</b></div>
+            <div class="tt-row"><span>${t("colInput")}</span><b class="num">${fmtCompact(p.d.input_tokens)}</b></div>
+            <div class="tt-row"><span>${t("colCache")}</span><b class="num">${fmtCompact(p.d.cache_read_tokens)}</b></div>
+            <div class="tt-row"><span>${t("colOutput")}</span><b class="num">${fmtCompact(p.d.output_tokens)}</b></div>
+            <div class="tt-row"><span>${t("colCalls")}</span><b class="num">${fmtExact(p.d.invocations)}</b></div>
+            <div class="tt-row"><span>${t("colSubs")}</span><b class="num">${fmtExact(p.d.subagents)}</b></div>
+          `);
+        });
+        rect.addEventListener("mousemove", moveTooltip);
+        rect.addEventListener("mouseleave", () => {
+          cursor.setAttribute("visibility", "hidden");
+          dot.setAttribute("visibility", "hidden");
+          hideTooltip();
+        });
+      });
+    }
+
+    function renderDonut(data) {
+      const wrap = document.getElementById("donutWrap");
+      const models = data.models || [];
+      if (!models.length) {
+        wrap.innerHTML = `<div style="padding:32px;color:var(--text-tertiary)">${t("noData")}</div>`;
+        return;
+      }
+
+      const R = 70, C = 2 * Math.PI * R, gap = models.length > 1 ? 3 : 0;
+      let offset = 0;
+      const arcs = models.map((m, i) => {
+        const frac = m.share_pct / 100;
+        const rawLen = frac * C;
+        const len = Math.max(rawLen - gap, rawLen > 0.5 ? 2 : 0);
+        const arc = `<circle class="donut-arc" data-idx="${i}" cx="94" cy="94" r="${R}" fill="none" stroke="${m.color}" stroke-width="18"
+          stroke-linecap="round"
+          stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}"
+          stroke-dashoffset="${(-offset).toFixed(2)}"
+          transform="rotate(-90 94 94)" style="transition:stroke-width 0.24s var(--ease-spring), opacity 0.22s ease;cursor:pointer" data-model="${escapeHtml(m.model)}"/>`;
+        offset += rawLen;
+        return arc;
+      }).join("");
+
+      const legend = models.slice(0, 7).map((m, i) => `
+        <div class="legend-item" data-idx="${i}" data-model="${escapeHtml(m.model)}">
+          <div class="legend-left">
+            <span class="dot" style="background:${m.color}"></span>
+            <span class="truncate" title="${escapeHtml(m.display_name)}">${escapeHtml(m.display_name)}</span>
+          </div>
+          <span class="num" style="font-weight:700;color:var(--text-secondary)">${m.share_pct}%</span>
+        </div>
+      `).join("");
+
+      wrap.innerHTML = `
+        <svg width="188" height="188" viewBox="0 0 188 188" style="flex-shrink:0">
+          <circle cx="94" cy="94" r="${R}" fill="none" stroke="var(--pill-bg)" stroke-width="18"/>
+          ${arcs}
+          <text id="donutSub" x="94" y="84" text-anchor="middle" fill="var(--text-tertiary)" font-size="11">${t("totalLabel")}</text>
+          <text id="donutMain" x="94" y="106" text-anchor="middle" fill="var(--text-primary)" font-size="18" font-weight="800">${fmtCompact(data.kpis.total_tokens)}</text>
+        </svg>
+        <div class="donut-legend">${legend}</div>
+      `;
+
+      const mainTxt = wrap.querySelector("#donutMain");
+      const subTxt = wrap.querySelector("#donutSub");
+      const arcEls = wrap.querySelectorAll(".donut-arc");
+
+      const highlight = (idx) => {
+        if (idx == null) {
+          subTxt.textContent = t("totalLabel");
+          mainTxt.textContent = fmtCompact(data.kpis.total_tokens);
+          arcEls.forEach((a) => { a.setAttribute("stroke-width", "18"); a.style.opacity = "1"; });
+          return;
+        }
+        const m = models[idx];
+        subTxt.textContent = m.display_name.slice(0, 18);
+        mainTxt.textContent = `${m.share_pct}%`;
+        arcEls.forEach((a, i) => {
+          a.setAttribute("stroke-width", i === idx ? "22" : "16");
+          a.style.opacity = i === idx ? "1" : "0.45";
+        });
+      };
+
+      wrap.querySelectorAll("[data-model]").forEach((el) => {
+        const idx = Number(el.dataset.idx);
+        el.addEventListener("mouseenter", () => highlight(idx));
+        el.addEventListener("mouseleave", () => highlight(null));
+        el.addEventListener("click", () => {
+          const clicked = el.getAttribute("data-model");
+          state.model = state.model === clicked ? "all" : clicked;
+          document.getElementById("modelSelect").value = state.model;
+          loadData();
+        });
+      });
+    }
+
+    function renderFolders(data) {
+      const list = document.getElementById("folderList");
+      const folders = data.folders || [];
+      const allChats = data.all_conversations || data.conversations || [];
+      const toggleBtn = document.getElementById("toggleAllFoldersBtn");
+
+      if (state.projectView === "allchats") {
+        toggleBtn.style.display = "none";
+        document.getElementById("folderCountBadge").textContent = `${allChats.length} ${t("chatsWord")}`;
+        if (!allChats.length) {
+          list.innerHTML = `<div style="padding:28px;text-align:center;color:var(--text-tertiary)">${t("noData")}</div>`;
+          return;
+        }
+        list.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>${t("colConv")}</th>
+                  <th>${t("colProject")}</th>
+                  <th>${t("colModels")}</th>
+                  <th>${t("colDate")}</th>
+                  <th>${t("colCalls")}</th>
+                  <th>${t("colSubs")}</th>
+                  <th>${t("colInput")}</th>
+                  <th>${t("colCache")}</th>
+                  <th>${t("colOutput")}</th>
+                  <th>${t("colTotal")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${allChats.map((c) => `
+                  <tr>
+                    <td style="max-width:300px">
+                      <div class="truncate" style="font-weight:600" title="${escapeHtml(c.title)}">${escapeHtml(c.title)}</div>
+                      <div class="num" style="font-size:10.5px;color:var(--text-tertiary)">${c.short_id}</div>
+                    </td>
+                    <td><span class="kpi-badge info">${escapeHtml(c.folder_name === "General (No Project)" ? t("generalFolder") : c.folder_name)}</span></td>
+                    <td>${(c.models || []).slice(0, 2).map((m) => `<span class="model-chip">${escapeHtml(m)}</span>`).join("")}</td>
+                    <td class="num" style="color:var(--text-secondary)">${c.last_date}</td>
+                    <td class="num">${fmtExact(c.invocations)}</td>
+                    <td class="num">${c.subagents > 0 ? `<span class="kpi-badge purple">${c.subagents}</span>` : "0"}</td>
+                    <td class="num">${fmtCompact(c.input_tokens)}</td>
+                    <td class="num">${fmtCompact(c.cache_read_tokens)}</td>
+                    <td class="num">${fmtCompact(c.output_tokens)}</td>
+                    <td class="num" style="font-weight:700">${fmtCompact(c.total_tokens)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+        return;
+      }
+
+      toggleBtn.style.display = "inline-flex";
+      document.getElementById("folderCountBadge").textContent = `${folders.length} ${t("foldersWord")}`;
+
+      if (!folders.length) {
+        list.innerHTML = `<div style="padding:28px;text-align:center;color:var(--text-tertiary)">${t("noData")}</div>`;
+        return;
+      }
+
+      list.innerHTML = folders.map((f) => {
+        const isOpen = state.openFolders.has(f.folder_key);
+        const displayName = f.folder_key === "__general__" ? t("generalFolder") : f.folder_name;
+        const chatsRows = (f.chats || []).map((c) => `
+          <tr>
+            <td style="max-width:340px">
+              <div class="truncate" style="font-weight:600" title="${escapeHtml(c.title)}">${escapeHtml(c.title)}</div>
+              <div class="num" style="font-size:10.5px;color:var(--text-tertiary)">${c.short_id}</div>
+            </td>
+            <td>${(c.models || []).slice(0, 3).map((m) => `<span class="model-chip">${escapeHtml(m)}</span>`).join("")}</td>
+            <td class="num" style="color:var(--text-secondary)">${c.last_date}</td>
+            <td class="num">${fmtExact(c.invocations)}</td>
+            <td class="num">${c.subagents > 0 ? `<span class="kpi-badge purple">${c.subagents}</span>` : "0"}</td>
+            <td class="num">${fmtCompact(c.input_tokens)}</td>
+            <td class="num">${fmtCompact(c.cache_read_tokens)}</td>
+            <td class="num">${fmtCompact(c.output_tokens)}</td>
+            <td class="num" style="font-weight:700">${fmtCompact(c.total_tokens)}</td>
+          </tr>
+        `).join("");
+
+        return `
+          <div class="folder-item ${isOpen ? "open" : ""}" data-folder-key="${escapeHtml(f.folder_key)}">
+            <div class="folder-header">
+              <div class="folder-main">
+                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"/>
+                </svg>
+                <div class="folder-icon-box">${ICONS.folder}</div>
+                <div style="min-width:0">
+                  <div class="folder-name truncate">${escapeHtml(displayName)}</div>
+                  <div class="folder-path num truncate">${escapeHtml(f.short_path)}</div>
+                </div>
+              </div>
+
+              <div class="folder-metrics">
+                <span class="kpi-badge info"><span class="num">${f.chat_count}</span> ${t("chatsWord")}</span>
+                ${f.subagents > 0 ? `<span class="kpi-badge purple num">${f.subagents} sub</span>` : ""}
+                <div style="display:flex;align-items:center;gap:8px">
+                  <div class="bar-track"><div class="bar-fill" style="width:${Math.max(f.share_pct, 1.5)}%;background:var(--accent-blue)"></div></div>
+                  <span class="num" style="font-size:11.5px;color:var(--text-secondary);min-width:36px">${f.share_pct}%</span>
+                </div>
+                <div class="fm-stat">
+                  <span class="fm-label">${t("colInput")} / ${t("colOutput")}</span>
+                  <span class="fm-val num" style="font-size:11.5px;color:var(--text-secondary)">${fmtCompact(f.input_tokens)} / ${fmtCompact(f.output_tokens)}</span>
+                </div>
+                <div class="fm-stat">
+                  <span class="fm-label">${t("colTotal")}</span>
+                  <span class="fm-val num">${fmtCompact(f.total_tokens)}</span>
+                </div>
+                <button class="btn-glass btn-sm folder-exp-btn" data-folder-key="${escapeHtml(f.folder_key)}" title="Export this folder">
+                  ${ICONS.download}
+                  <span>${t("folderExportBtn")}</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="folder-body-wrap">
+              <div class="folder-body-inner">
+                <div class="folder-chats table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>${t("colConv")}</th>
+                        <th>${t("colModels")}</th>
+                        <th>${t("colDate")}</th>
+                        <th>${t("colCalls")}</th>
+                        <th>${t("colSubs")}</th>
+                        <th>${t("colInput")}</th>
+                        <th>${t("colCache")}</th>
+                        <th>${t("colOutput")}</th>
+                        <th>${t("colTotal")}</th>
+                      </tr>
+                    </thead>
+                    <tbody>${chatsRows}</tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      list.querySelectorAll(".folder-header").forEach((hdr) => {
+        hdr.addEventListener("click", () => {
+          const item = hdr.closest(".folder-item");
+          const key = item.getAttribute("data-folder-key");
+          if (state.openFolders.has(key)) {
+            state.openFolders.delete(key);
+            item.classList.remove("open");
+          } else {
+            state.openFolders.add(key);
+            item.classList.add("open");
+          }
+          setTimeout(notifyMcpSize, 380);
+        });
+      });
+
+      list.querySelectorAll(".folder-exp-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          exportFolders("csv", btn.getAttribute("data-folder-key"));
+        });
+      });
+    }
+
+    function renderHeatmap(data) {
+      const wrap = document.getElementById("heatmapWrap");
+      const cells = data.heatmap || [];
+      if (!cells.length) {
+        wrap.innerHTML = `<div style="padding:20px;color:var(--text-tertiary)">${t("noData")}</div>`;
+        return;
+      }
+
+      const monthNames = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      const firstWd = cells[0].weekday;
+      const totalSlots = firstWd + cells.length;
+      const numWeeks = Math.ceil(totalSlots / 7);
+
+      let lastMonth = -1;
+      let monthHtml = "";
+      for (let w = 0; w < numWeeks; w++) {
+        const cellIdx = w * 7 - firstWd;
+        const c = cells[Math.max(0, Math.min(cells.length - 1, cellIdx))];
+        const m = Number(c.date.slice(5, 7)) - 1;
+        const lbl = m !== lastMonth ? monthNames[m] : "";
+        lastMonth = m;
+        monthHtml += `<div style="width:14px;white-space:nowrap">${lbl}</div>`;
+      }
+
+      let gridHtml = "";
+      for (let i = 0; i < firstWd; i++) gridHtml += `<div style="width:14px;height:14px"></div>`;
+      cells.forEach((c, idx) => {
+        gridHtml += `<div class="hm-cell" data-level="${c.level}" data-idx="${idx}"></div>`;
+      });
+
+      wrap.innerHTML = `
+        <div class="hm-outer">
+          <div class="hm-months">${monthHtml}</div>
+          <div class="hm-body">
+            <div class="hm-days">
+              <span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span>Sun</span>
+            </div>
+            <div class="heatmap-grid">${gridHtml}</div>
+          </div>
+        </div>
+      `;
+
+      wrap.querySelectorAll(".hm-cell").forEach((el) => {
+        el.addEventListener("mouseenter", (evt) => {
+          const c = cells[Number(el.dataset.idx)];
+          showTooltip(evt, `
+            <div class="tt-title num">${c.date}</div>
+            <div class="tt-row"><span>${t("colTotal")}</span><b class="num">${fmtExact(c.total_tokens)}</b></div>
+            <div class="tt-row"><span>${t("colCalls")}</span><b class="num">${fmtExact(c.invocations)}</b></div>
+            <div class="tt-row"><span>${t("colSubs")}</span><b class="num">${fmtExact(c.subagents)}</b></div>
+          `);
+        });
+        el.addEventListener("mousemove", moveTooltip);
+        el.addEventListener("mouseleave", hideTooltip);
+      });
+    }
+
+    function renderHourlyCurve(data) {
+      const wrap = document.getElementById("hourlyChartWrap");
+      const hours = data.hourly || [];
+      const maxVal = Math.max(...hours.map((h) => h.total_tokens), 1);
+      let peakHr = 0;
+      hours.forEach((h, i) => { if (h.total_tokens > hours[peakHr].total_tokens) peakHr = i; });
+      document.getElementById("peakHourBadge").textContent = `${t("peakHourPrefix")}${String(peakHr).padStart(2, "0")}:00`;
+
+      const W = 460, H = 192;
+      const padL = 46, padR = 12, padT = 16, padB = 28;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const slotW = plotW / 24;
+      const barW = Math.max(6, slotW * 0.56);
+
+      const bars = hours.map((h, i) => {
+        const bh = Math.max((h.total_tokens / maxVal) * plotH, h.total_tokens > 0 ? 3 : 0);
+        const x = padL + i * slotW + (slotW - barW) / 2;
+        const y = padT + plotH - bh;
+        const isPeak = i === peakHr && h.total_tokens > 0;
+        const fill = isPeak ? "var(--accent-blue)" : "var(--accent-cyan)";
+        const op = isPeak ? "0.95" : "0.42";
+        return `<rect class="hr-bar" data-idx="${i}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3.5" fill="${fill}" fill-opacity="${op}" style="transition:fill-opacity 0.2s ease;cursor:pointer"/>`;
+      }).join("");
+
+      const pts = hours.map((h, i) => ({
+        x: padL + (i + 0.5) * slotW,
+        y: padT + plotH - (h.total_tokens / maxVal) * plotH
+      }));
+      const linePath = smoothPath(pts);
+
+      let ticks = "";
+      [0, 4, 8, 12, 16, 20, 23].forEach((hr) => {
+        const x = padL + (hr + 0.5) * slotW;
+        ticks += `<text x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="var(--text-tertiary)" font-size="10">${String(hr).padStart(2, "0")}</text>`;
+      });
+
+      wrap.innerHTML = `
+        <svg class="chart-svg" viewBox="0 0 ${W} ${H}">
+          <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="var(--grid-line)" stroke-dasharray="3 4"/>
+          <line x1="${padL}" y1="${padT + plotH/2}" x2="${W - padR}" y2="${padT + plotH/2}" stroke="var(--grid-line)" stroke-dasharray="3 4"/>
+          <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--grid-line)"/>
+          <text x="${padL - 6}" y="${padT + 4}" text-anchor="end" fill="var(--text-tertiary)" font-size="10">${fmtCompact(maxVal)}</text>
+          <text x="${padL - 6}" y="${padT + plotH/2 + 4}" text-anchor="end" fill="var(--text-tertiary)" font-size="10">${fmtCompact(maxVal/2)}</text>
+          ${ticks}
+          ${bars}
+          <path d="${linePath}" fill="none" stroke="var(--accent-blue)" stroke-width="1.8" stroke-linecap="round" opacity="0.7" pointer-events="none"/>
+        </svg>
+      `;
+
+      wrap.querySelectorAll(".hr-bar").forEach((el) => {
+        el.addEventListener("mouseenter", (evt) => {
+          const idx = Number(el.dataset.idx);
+          const h = hours[idx];
+          el.setAttribute("fill-opacity", "1");
+          showTooltip(evt, `
+            <div class="tt-title num">${String(h.hour).padStart(2, "0")}:00 – ${String(h.hour).padStart(2, "0")}:59</div>
+            <div class="tt-row"><span>${t("colTotal")}</span><b class="num">${fmtExact(h.total_tokens)}</b></div>
+            <div class="tt-row"><span>${t("colCalls")}</span><b class="num">${fmtExact(h.invocations)}</b></div>
+          `);
+        });
+        el.addEventListener("mousemove", moveTooltip);
+        el.addEventListener("mouseleave", () => {
+          const idx = Number(el.dataset.idx);
+          el.setAttribute("fill-opacity", idx === peakHr ? "0.95" : "0.42");
+          hideTooltip();
+        });
+      });
+    }
+
+    function renderModelTable(data) {
+      const tbody = document.getElementById("modelTableBody");
+      const models = data.models || [];
+      if (!models.length) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;color:var(--text-tertiary)">${t("noData")}</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = models.map((m) => `
+        <tr style="cursor:pointer" data-model="${escapeHtml(m.model)}">
+          <td>
+            <div style="display:flex;align-items:center;gap:8px;font-weight:700">
+              <span class="dot" style="background:${m.color}"></span>
+              <span>${escapeHtml(m.display_name)}</span>
+            </div>
+          </td>
+          <td>
+            <div style="display:flex;align-items:center;gap:8px">
+              <div class="bar-track"><div class="bar-fill" style="width:${Math.max(m.share_pct, 1)}%;background:${m.color}"></div></div>
+              <span class="num" style="font-size:11.5px;color:var(--text-secondary)">${m.share_pct}%</span>
+            </div>
+          </td>
+          <td class="num" style="font-weight:700">${fmtCompact(m.total_tokens)}</td>
+          <td class="num">${fmtCompact(m.input_tokens)}</td>
+          <td class="num">${fmtCompact(m.cache_read_tokens)}</td>
+          <td class="num">${fmtCompact(m.output_tokens)}</td>
+          <td class="num">${m.cache_hit_rate}%</td>
+          <td class="num">${fmtExact(m.invocations)}</td>
+          <td class="num">${fmtExact(m.subagents)}</td>
+          <td class="num" style="color:var(--text-secondary)">${m.last_used || "—"}</td>
+        </tr>
+      `).join("");
+
+      tbody.querySelectorAll("tr[data-model]").forEach((tr) => {
+        tr.addEventListener("click", () => {
+          const clicked = tr.getAttribute("data-model");
+          state.model = state.model === clicked ? "all" : clicked;
+          document.getElementById("modelSelect").value = state.model;
+          loadData();
+        });
+      });
+    }
+
+    function populateModelSelect(data) {
+      const sel = document.getElementById("modelSelect");
+      const avail = data.available_models || [];
+      const current = state.model;
+      sel.innerHTML = `<option value="all">${t("allModels")}</option>` +
+        avail.map((m) => `<option value="${escapeHtml(m.model)}">${escapeHtml(m.display_name)}</option>`).join("");
+      sel.value = current;
+    }
+
+    function renderAll(data) {
+      state.data = data;
+      document.getElementById("updatedAt").textContent = t("updatedPrefix") + (data.generated_at || "—").replace("T", " ");
+      populateModelSelect(data);
+      renderKPIs(data);
+      renderDailyCurve(data);
+      renderDonut(data);
+      renderFolders(data);
+      renderHeatmap(data);
+      renderHourlyCurve(data);
+      renderModelTable(data);
+      notifyMcpSize();
+    }
+
+    // ==================== MCP App JSON-RPC Bridge ====================
+    let rpcId = 1;
+    const pendingRpc = new Map();
+    function mcpSend(msg) { window.parent.postMessage(msg, "*"); }
+    function mcpRequest(method, params) {
+      const id = rpcId++;
+      return new Promise((resolve, reject) => {
+        pendingRpc.set(id, { resolve, reject });
+        mcpSend({ jsonrpc: "2.0", id, method, params });
+        setTimeout(() => {
+          if (pendingRpc.has(id)) {
+            pendingRpc.delete(id);
+            reject(new Error("MCP RPC timeout"));
+          }
+        }, 15000);
+      });
+    }
+    function notifyMcpSize() {
+      if (!state.isMcpApp) return;
+      requestAnimationFrame(() => {
+        const h = Math.min(document.documentElement.scrollHeight, 9500);
+        mcpSend({ jsonrpc: "2.0", method: "ui/notifications/size-changed", params: { height: h } });
+      });
+    }
+    function applyHostTheme(theme) {
+      if (theme === "light" || theme === "dark") {
+        document.documentElement.setAttribute("data-theme", theme);
+        updateThemeButton(theme);
+      }
+    }
+
+    window.addEventListener("message", (evt) => {
+      const msg = evt.data;
+      if (!msg || msg.jsonrpc !== "2.0") return;
+      if (msg.id !== undefined && pendingRpc.has(msg.id)) {
+        const { resolve, reject } = pendingRpc.get(msg.id);
+        pendingRpc.delete(msg.id);
+        if (msg.error) reject(msg.error); else resolve(msg.result);
+        return;
+      }
+      if (msg.method === "ui/notifications/tool-result" && msg.params) {
+        const sc = msg.params.structuredContent || (msg.params.result && msg.params.result.structuredContent);
+        if (sc && sc.kpis) renderAll(sc);
+      } else if (msg.method === "ui/notifications/host-context-changed" && msg.params) {
+        if (msg.params.theme) applyHostTheme(msg.params.theme);
+      } else if (msg.method === "ping" && msg.id !== undefined) {
+        mcpSend({ jsonrpc: "2.0", id: msg.id, result: {} });
+      }
+    });
+
+    async function initMcpApp() {
+      try {
+        const res = await mcpRequest("ui/initialize", {
+          protocolVersion: "2026-01-26",
+          appInfo: { name: "Antigravity Token Tracker", version: "1.2.0" },
+          appCapabilities: {}
+        });
+        mcpSend({ jsonrpc: "2.0", method: "ui/notifications/initialized", params: {} });
+        if (res && res.hostContext && res.hostContext.theme) applyHostTheme(res.hostContext.theme);
+        setTimeout(() => { if (!state.data) loadData(); }, 350);
+      } catch (e) { loadData(); }
+    }
+
+    async function loadData(forceSync = false) {
+      const icon = document.getElementById("refreshIcon");
+      icon.classList.add("spin");
+      try {
+        if (state.isMcpApp) {
+          const toolName = forceSync ? "sync_transcripts" : "get_token_stats";
+          const res = await mcpRequest("tools/call", {
+            name: toolName,
+            arguments: { range: state.range, model: state.model }
+          });
+          const sc = res && res.structuredContent;
+          if (sc && sc.kpis) renderAll(sc);
+        } else {
+          const q = new URLSearchParams({
+            range: state.range,
+            model: state.model,
+            refresh: forceSync ? "1" : "0"
+          });
+          const resp = await fetch("/api/stats?" + q.toString());
+          const data = await resp.json();
+          renderAll(data);
+        }
+      } catch (err) {
+        console.error("Failed to load token stats:", err);
+      } finally {
+        icon.classList.remove("spin");
+      }
+    }
+
+    // Events
+    document.querySelectorAll("#rangeGroup .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#rangeGroup .seg-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.range = btn.dataset.range;
+        loadData();
+      });
+    });
+
+    document.querySelectorAll("#curveModeGroup .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#curveModeGroup .seg-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.curveMode = btn.dataset.mode;
+        if (state.data) renderDailyCurve(state.data);
+      });
+    });
+
+    document.getElementById("modelSelect").addEventListener("change", (e) => {
+      state.model = e.target.value;
+      loadData();
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", () => loadData(true));
+    document.getElementById("langBtn").addEventListener("click", () => {
+      state.lang = state.lang === "fa" ? "en" : "fa";
+      applyLanguage();
+    });
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") || "dark";
+      applyHostTheme(cur === "dark" ? "light" : "dark");
+    });
+
+    document.getElementById("exportPngBtn").addEventListener("click", exportDashboardPng);
+    document.getElementById("exportPdfBtn").addEventListener("click", () => window.print());
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      if (!state.isMcpApp) window.location.href = "/api/export.csv";
+      else exportFolders("csv");
+    });
+
+    document.getElementById("exportFoldersCsvBtn").addEventListener("click", () => exportFolders("csv"));
+    document.getElementById("exportFoldersMdBtn").addEventListener("click", () => exportFolders("md"));
+    document.getElementById("exportFoldersJsonBtn").addEventListener("click", () => exportFolders("json"));
+
+    document.querySelectorAll("#projectViewGroup .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#projectViewGroup .seg-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.projectView = btn.dataset.pview;
+        if (state.data) renderFolders(state.data);
+        setTimeout(notifyMcpSize, 150);
+      });
+    });
+
+    document.getElementById("toggleAllFoldersBtn").addEventListener("click", () => {
+      if (!state.data) return;
+      state.allExpanded = !state.allExpanded;
+      if (state.allExpanded) {
+        (state.data.folders || []).forEach((f) => state.openFolders.add(f.folder_key));
+      } else {
+        state.openFolders.clear();
+      }
+      document.getElementById("toggleAllFoldersBtn").textContent = state.allExpanded ? t("collapseAll") : t("expandAll");
+      renderFolders(state.data);
+      setTimeout(notifyMcpSize, 380);
+    });
+
+    updateThemeButton("dark");
+    applyLanguage();
+    if (state.isMcpApp) {
+      initMcpApp();
+    } else {
+      loadData();
+      setInterval(() => loadData(false), 30000);
+    }
+  </script>
+</body>
+</html>
